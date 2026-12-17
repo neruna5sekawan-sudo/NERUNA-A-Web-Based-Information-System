@@ -2,7 +2,7 @@ const SHARED_KEY = 'neruna_umkm_v2';
 const AUTH_SESSION_KEY = 'neruna_active_session_v2';
 const kanalSinkron = ('BroadcastChannel' in window) ? new BroadcastChannel('neruna_sync_channel') : null;
 
-const EMAILJS_PUBLIC_KEY = 'mLCGUf9uON6DiYKK4';
+const EMAILJS_PUBLIC_KEY = '0XrOwvz7BRHTKax-0';
 const EMAILJS_SERVICE_ID = 'service_gqryds6';
 const EMAILJS_TEMPLATE_ID = 'template_3ybqvle';
 
@@ -528,74 +528,4 @@ function tambahPengeluaranAkun(e) {
 
     data.transaksi.unshift({
         id: Date.now(),
-        tanggal,
-        jenis,
-        metode,
-        akun,
-        keterangan,
-        nominal,
-        hppTotal: 0
-    });
-
-    if (document.getElementById('pengeluaran-nominal')) document.getElementById('pengeluaran-nominal').value = 0;
-    if (document.getElementById('pengeluaran-ket')) document.getElementById('pengeluaran-ket').value = '';
-    saveData();
-}
-
-function exportData() {
-    const data = getData();
-    const slug = (data.namaUsaha || 'neruna-usaha').toLowerCase().replace(/\s+/g, '-');
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${slug}-neruna.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-}
-
-function importData(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-        try {
-            const parsed = JSON.parse(reader.result);
-            if (parsed && Array.isArray(parsed.transaksi)) {
-                const current = getData();
-                store.workspaces[store.activeId] = {
-                    namaUsaha: parsed.namaUsaha || current.namaUsaha || '',
-                    email: current.email,
-                    passwordHash: current.passwordHash,
-                    terverifikasi: current.terverifikasi,
-                    kodeVerifikasi: '',
-                    infoBayar: parsed.infoBayar || current.infoBayar,
-                    bahan: Array.isArray(parsed.bahan) ? parsed.bahan : [],
-                    produk: Array.isArray(parsed.produk) ? parsed.produk : [],
-                    aset: Array.isArray(parsed.aset) ? parsed.aset : [],
-                    pesanan: Array.isArray(parsed.pesanan) ? parsed.pesanan : [],
-                    transaksi: parsed.transaksi,
-                    keranjang: []
-                };
-                saveData();
-            }
-        } catch {
-            alert('Berkas cadangan tidak sesuai format.');
-        }
-    };
-    reader.readAsText(file);
-    e.target.value = '';
-}
-
-function resetWorkspaceAktif() {
-    const data = getData();
-    const nama = data.namaUsaha || '';
-    const email = data.email;
-    const passwordHash = data.passwordHash;
-    const terverifikasi = data.terverifikasi;
-    const infoBayar = structuredClone(data.infoBayar);
-    if (!confirm('Kosongkan seluruh data transaksi, stok, dan menu pada ruang usaha ini? (Akun & login tetap dipertahankan)')) return;
-    store.workspaces[store.activeId] = buatUsahaKosong(nama, email, passwordHash, terverifikasi);
-    store.workspaces[store.activeId].infoBayar = infoBayar;
-    saveData();
-}
+  
